@@ -144,3 +144,34 @@
 - 특정 `고객지원` 메뉴만 예외 처리하면 다른 드롭다운과 조작 방식이 달라집니다. 공통 메뉴 트리거에서 hover를 처리해 탐색 규칙을 일관되게 유지했습니다.
 - 현재 메뉴는 포인터가 벗어나도 바깥 영역 클릭, 포커스 이동 또는 `Escape` 전까지 유지됩니다. 향후 자동 닫힘이 필요해지면 드롭다운 진입을 방해하지 않는 지연 닫기 방식과 포인터 경로 검증을 함께 적용해야 합니다.
 - 원격지원 링크는 외부 설치 페이지의 운영 상태에 의존합니다. 주소가 변경되면 데스크톱과 모바일 링크를 함께 수정하거나 CMS 관리 항목으로 승격하는 것이 적절합니다.
+
+## [67차 작업] TOPINFO Field Standard 전면 아트 디렉션 - 2026-09-03
+
+- 공개 사이트 전체를 `TOPINFO Field Standard`로 통일했습니다. TOPINFO 블루·잉크·화이트·스틸을 기본으로 사용하고, 설치·원격지원·A/S에만 세이프티 오렌지를 사용합니다. 토스 블루와 U+ 마젠타는 각 파트너 맥락에만 남겼습니다.
+- 포니테일 원칙에 따라 새 패키지나 병렬 컴포넌트 트리를 만들지 않고, 모든 공개 전용 CSS 뒤에 로드되는 `src/styles/public-art-direction.css` 한 층에서 기존 페이지 구조와 CMS 동작을 보존하며 시각 언어를 교정했습니다.
+- 홈은 실제 제품을 크게 보여주는 밝은 작업대형 히어로, 주문→결제→출력→관리 운영 레일, 설치 실행표, 지원 기록 구조로 재정리했습니다. 반복적인 둥근 카드, 라임·민트·베이지 혼용, 그라데이션·글래스·장식 구체는 사용하지 않았습니다.
+- 제품 페이지는 실제 장비를 같은 기준선에서 비교하는 장비 선반형 카탈로그로 바꿨고, Firestore의 오래되거나 차단된 이미지 경로는 검증된 기본 제품 이미지로 대체합니다. 사용 가능한 이미지가 없을 때는 빈 `src` 대신 접근 가능한 준비중 표식을 표시합니다.
+- 토스POS는 토스 블루를 기능 맥락에만 제한하고 TOPINFO의 그리드·타이포·상담 책임을 유지했습니다. 구형 다크 테마의 흰 제목이 스틸 배경에서 사라지던 운영도구 섹션 대비도 수정했습니다.
+- U+ AI전화는 파트너 마젠타를 표식으로만 사용하고 구형 라임·녹색·다크 배경용 텍스트를 모두 현재 잉크·스틸 체계로 치환했습니다. 홈·토스·U+의 렌더된 계산 스타일에서 구형 라임/녹색은 0건입니다.
+- 업종별 설계, 프로모션, 중고·교체, 고객지원, 자료실, 건의, 상담, 용지 요청은 공통 페이지 인트로·서비스 기록·비교표·폼·CTA·푸터 체계로 정렬했습니다. 전화번호와 식별자 비분리 규칙은 유지했습니다.
+- 자료실 빈 상태의 전화 링크는 모바일에서 실제 44px 터치 높이를 갖도록 수정했습니다. 모바일 메뉴는 `Escape`로 닫힌 뒤 캡처 및 렌더 부하가 있어도 메뉴 버튼으로 포커스가 복귀하도록 닫힘 상태를 확인한 후 복원합니다.
+- `DESIGN.md`, `AGENTS.md`, `.agents/skills/topinfo-design-review/SKILL.md`에 새 색상·예외 색상·금지 조합·장비 중심 구성 규칙을 반영해 이후 작업에서 예전 라임 중심 테마가 재도입되지 않도록 했습니다.
+- `npm run lint`, `npm test` 68/68, `npm run build`가 통과했습니다. 프로덕션 빌드는 12개 공개 경로 셸과 404 셸을 생성합니다.
+- 최종 헤드리스 브라우저 검증은 12개 경로 × 11개 뷰포트 = 132건에서 P0/P1/P2 0입니다. 보고서는 `output/qa/art-direction-release-final/public-browser-qa-report.json`에 있습니다.
+- 전체 화면 및 메뉴·탭·폼 상태 스크린숏은 `output/qa/art-direction-release-matrix/screenshots/`에, 최신 모바일 메뉴 포커스 캡처는 `output/qa/art-direction-menu-focus-final/screenshots/`에 있습니다.
+- 로컬 서버는 `http://localhost:3000/`에서 실행 중입니다. 원격 push와 프로덕션 배포는 수행하지 않았습니다.
+
+## Retrospective & Future Improvements (회고 및 개선 방향)
+
+- 페이지마다 강한 색과 둥근 카드를 추가하는 방식은 완성도가 아니라 주제 분산을 만듭니다. 실제 장비, 설치 조건, 운영 순서를 동일한 기준선과 제한된 신호색으로 묶는 편이 TOPINFO의 현장 전문성을 더 분명하게 전달합니다.
+- CSS 원문 검사만으로는 구형 다크 테마의 흰색 텍스트처럼 실제 배경에서 사라지는 문제를 잡을 수 없습니다. 계산 스타일 감사와 전체 페이지 스크린숏을 함께 봐야 색상 상속 충돌을 확인할 수 있습니다.
+- 모바일 메뉴 포커스 복귀는 단순 타이머보다 `inert`, `visibility`, 상위 React 상태 커밋 순서를 함께 고려해야 합니다. 캡처를 포함한 실제 QA에서 검증해야 렌더 부하에 따른 레이스를 발견할 수 있습니다.
+- 이번 작업은 기존 권리 검토 상태를 존중해 가짜 제품 이미지나 허위 설치 사례를 추가하지 않았습니다. 다음 시각 고도화는 권리 확인된 실제 설치 현장과 제품 원본이 확보될 때 사례·프로모션 화면의 정보 밀도를 높이는 방향이 적절합니다.
+# 2026-10-14: Mobile remote support and IE entry
+
+- Mobile header: the desktop action group is hidden below 1181px. Added a separate remote-support link immediately before the menu trigger; retained the existing service colors and 44px touch target.
+- IE entry: the module-only React application has no executable IE entry. A classic script now sends IE document modes to an HTML/CSS support page with verified company details, telephone, the existing download URL, and an Edge entry link.
+- Checks: `npm test`, `npm run lint`, `npm run build`, and `npm run qa:header-support` passed. Browser checks cover 320, 360, 390, 430, 768, 1180, 1280, 1440, and 2560px, header bounds, menu Escape/focus return, and the shipped legacy redirect.
+- Evidence: `output/playwright/header-support/`. The browser regression caught a duplicate mobile link during implementation; it was removed and the same check passed after rebuilding.
+- Deployment: published to `https://topinfo.co.kr/` on 2026-10-14. Production HTML and legacy files matched the validated build, and `npm run qa:header-support` passed against the production domain.
+- Limits: IE detection was replayed in Chromium; no native IE or Edge IE-mode rendering was tested. IE receives basic support information, not the full React/Firebase application. Generated QA reports and screenshots remain local under ignored `output/` and can be regenerated with the repository's QA commands.

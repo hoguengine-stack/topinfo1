@@ -136,8 +136,12 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({
   const closeMobileMenuAndRestoreFocus = useCallback(() => {
     setMobileMenuOpen(false);
     window.setTimeout(() => {
-      mobileMenuButtonRef.current?.focus({ preventScroll: true });
-    }, 50);
+      const trigger = mobileMenuButtonRef.current;
+      if (trigger?.getAttribute("aria-expanded") !== "false") return;
+      const header = trigger.closest<HTMLElement>(".public-header");
+      if (header) header.inert = false;
+      trigger.focus({ preventScroll: true });
+    }, 100);
   }, [setMobileMenuOpen]);
 
   const visiblePages = getOrderedVisiblePages(pages, navigationSettings);
@@ -525,7 +529,7 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({
           className={isActive ? "is-active" : ""}
           aria-expanded={desktopMenu === key}
           aria-controls={`public-mega-${key}`}
-          onClick={() => setDesktopMenu((open) => open === key ? null : key)}
+          onClick={() => setDesktopMenu(key)}
           onKeyDown={(event) => handleDesktopTriggerKeyDown(event, key)}
         >
           {menu.label}<ChevronDown aria-hidden="true" />
@@ -641,6 +645,7 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({
             {consultationPage && <a className="public-header__consult" href={getPublicTargetHref(consultationPage.slug)} aria-current={currentUrl === "request_consult" && !replacementIsActive ? "page" : undefined} onClick={(event) => handleDestinationClick(event, { label: "상담하기", description: "", icon: ArrowRight, target: consultationPage.slug, page: consultationPage })}>상담하기 <ArrowRight aria-hidden="true" /></a>}
           </div>
 
+          <a className="public-header__remote-support public-header__remote-support--mobile" href="https://wonremote-a7fd3.web.app/download/agent" aria-label="원격지원 다운로드" title="원격지원 다운로드"><Monitor aria-hidden="true" /><span>원격지원</span></a>
           <button
             ref={mobileMenuButtonRef}
             type="button"

@@ -22,10 +22,11 @@
     "test:typography": "node --test tests/public-typography-static.test.mjs",
     "test:forms": "tsx --test src/components/public-v3/PublicForms.accessibility.test.ts",
     "test:routes": "tsx --test src/utils/publicRoutes.test.ts",
-    "test:rules-static": "node --test tests/firestore-rules-static.test.mjs",
+    "test:rules-static": "node --test tests/firestore-rules-static.test.mjs tests/legacy-browser.test.mjs",
     "test:rules-emulator": "npx --yes firebase-tools@14.23.0 emulators:exec --config firebase.emulator.json --project demo-topinfo-rules --only firestore \"node --test tests/firestore-rules-emulator.test.mjs\"",
     "qa:sector-media": "node tests/public-sector-media-audit.mjs",
     "qa:zoom": "node tests/public-zoom-audit.mjs",
+    "qa:header-support": "node --test tests/header-support-browser.test.mjs",
     "test": "npm run test:cms && npm run test:requests && npm run test:resources && npm run test:public && npm run test:firebase-errors && npm run test:products && npm run test:media && npm run test:home && npm run test:typography && npm run test:forms && npm run test:routes && npm run test:rules-static",
     "lint": "tsc --noEmit"
   },
