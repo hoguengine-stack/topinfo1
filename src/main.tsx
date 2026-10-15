@@ -10,6 +10,7 @@ import "./styles/public-home-system-redesign.css";
 import "./styles/public-pages-redesign.css";
 import "./styles/public-home-editorial.css";
 import "./styles/public-typography.css";
+import "./styles/public-art-direction.css";
 import { AuthProvider } from "./contexts/AuthContext";
 import { ToastProvider } from "./contexts/ToastContext";
 import { AppErrorBoundary } from "./components/AppErrorBoundary";

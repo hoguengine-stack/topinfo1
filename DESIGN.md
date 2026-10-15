@@ -10,7 +10,7 @@ Brand standard:
 
 This is a direction, not a slogan to repeat on every page. The visual story is **store situation -> verified product and UI -> installation and support responsibility**.
 
-## Signature Direction: Field Design Desk
+## Signature Direction: TOPINFO Field Standard
 
 The site is structured as a field design desk and digital handover record for a store that is ready to operate. Its memorable device is the **Counter Flow Rail**, not a decorative hero effect.
 
@@ -32,7 +32,7 @@ ORDER -> PAYMENT -> OUTPUT -> MANAGEMENT
 - On product pages it locates where a product connects to the store flow.
 - On industry pages it highlights the steps used by that industry.
 - On installation pages it becomes a real network, cable, printer, and handover checklist.
-- The selected step can use lime; verified Toss product/UI steps can use Toss blue inside the Toss module.
+- The selected step uses TOPINFO blue; verified Toss product/UI steps can use Toss blue inside the Toss module.
 - Do not add other competing timelines, fake connection maps, or decorative numbered rails.
 
 ## Visual Character
@@ -50,31 +50,33 @@ Avoid soft, floating AI interfaces; dark blue SaaS dashboards; excessive rounded
 
 ```css
 :root {
-  --color-black: #080b0e;
-  --color-graphite: #12171c;
-  --color-panel: #181e24;
-  --color-line: #2b3239;
-  --color-white: #f2f1eb;
-  --color-paper: #e9e8e2;
-  --color-lime: #c7f45b;
-  --color-lime-dark: #9ccc34;
-  --color-toss-blue: #2563f4;
-  --color-topinfo-blue: #1265e8;
-  --color-ink: #111722;
-  --color-muted: #5d6673;
+  --color-ink: #11151a;
+  --color-graphite: #171b21;
+  --color-white: #ffffff;
+  --color-steel: #f3f5f6;
+  --color-steel-deep: #e6eaed;
+  --color-line: #cbd2d8;
+  --color-topinfo-blue: #0759e8;
+  --color-topinfo-blue-dark: #0647b8;
+  --color-service-orange: #e9532f;
+  --color-toss-blue: #2165f5;
+  --color-uplus-marker: #d81473;
+  --color-muted: #5a6670;
   --color-danger: #c73232;
-  --color-success: #477600;
+  --color-success: #24754a;
 }
 ```
 
 Rules:
 
-- Black, graphite, warm white, paper, and lime form the TOPINFO system.
-- Warm white/paper is the primary reading surface. Dark stages are reserved for product/UI theatre, specifications, footer, and dense technical sections.
-- Lime is a scarce operational signal or primary conversion accent. Do not spread it across every heading and background.
-- Toss blue is limited to verified Toss product/service modules. It must not become the whole site's theme.
+- TOPINFO blue, ink, white, and steel form the public-site system. The result should feel like a field equipment standard, not a software-dashboard theme.
+- White and steel are the primary reading surfaces. Ink stages are reserved for the footer, dense technical summaries, and deliberate service handoff moments.
+- Safety orange is limited to installation, remote support, and A/S entry points. It is never a second general-purpose brand color.
+- Toss blue is limited to verified Toss product/service modules. The Toss page keeps TOPINFO's grid, typography, and support ownership.
+- U+ magenta appears only as a partner marker inside U+ content. It must not color TOPINFO navigation, buttons, or general sections.
+- Lime is retired as a dominant public-site accent. Legacy components may retain it only until the final art-direction layer maps them to the current tokens.
 - The existing TOPINFO logo retains its original blue. Do not recolor or redraw it.
-- Use one accent system per section. Never mix lime, TOPINFO blue, and Toss blue as equal accents.
+- Use one accent system per section. Never mix TOPINFO blue, service orange, Toss blue, and U+ magenta as equal accents.
 - Every foreground/background pair must meet WCAG AA; normal text targets `4.5:1`.
 
 ## Typography

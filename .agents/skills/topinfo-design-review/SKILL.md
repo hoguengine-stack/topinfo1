@@ -92,7 +92,8 @@ Check that:
 - The page does not use generic AI SaaS motifs.
 - Sections do not repeat the same card grid or product composition.
 - TOPINFO remains the responsible brand; partner blue/logos do not take over.
-- Black/graphite/warm white/lime tokens follow `DESIGN.md`.
+- TOPINFO blue/ink/white/steel tokens follow `DESIGN.md`; service orange and partner colors stay in their assigned contexts.
+- Legacy lime, beige, mint, dark-theme, and partner-color overrides do not split the site into unrelated visual systems.
 - Each section has one dominant idea, media treatment, and primary CTA.
 - Typography uses the semantic roles and fixed breakpoint sizes in `DESIGN.md`; the same role may not receive a page-specific arbitrary size.
 - Korean prose wraps by words. Telephone numbers, email addresses, business registration numbers, model identifiers, and short CTA labels never break internally.

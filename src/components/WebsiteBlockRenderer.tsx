@@ -2217,16 +2217,19 @@ function ProductCatalog({
               key={category}
             >
               {visibleProducts.map((product) => {
-                const isProductCutout = product.imageUrl.startsWith("/assets/product/")
-                  || product.imageUrl.startsWith("/assets/uplus/");
-                const productImageDimensions = getPublicImageDimensions(product.imageUrl);
+                const imageUrl = product.imageUrl || fallbackProducts.find((item) => item.id === product.id)?.imageUrl || "";
+                const isProductCutout = imageUrl.startsWith("/assets/product/")
+                  || imageUrl.startsWith("/assets/uplus/");
+                const productImageDimensions = getPublicImageDimensions(imageUrl);
 
                 return (
                   <article key={product.id} className={isEditModeActive ? "is-editable" : ""} onClick={() => isEditModeActive && products.length > 0 && setActiveEditTarget({ type: "product", pageId: page.id, page, productId: product.id, product })}>
                     <figure className={isProductCutout ? "is-product-cutout" : ""} data-product-id={product.id}>
-                      {product.imageUrl === PUBLIC_MEDIA.homeHero.tossPos
-                        ? <ApexaXVisual className="public-product-grid__apexa" src={product.imageUrl} alt={`${product.name} 제품 이미지`} variant="product" />
-                        : <img src={product.imageUrl} alt={`${product.name} 제품 이미지`} width={productImageDimensions?.width} height={productImageDimensions?.height} loading="lazy" decoding="async" />}
+                      {imageUrl === PUBLIC_MEDIA.homeHero.tossPos
+                        ? <ApexaXVisual className="public-product-grid__apexa" src={imageUrl} alt={`${product.name} 제품 이미지`} variant="product" />
+                        : imageUrl
+                          ? <img src={imageUrl} alt={`${product.name} 제품 이미지`} width={productImageDimensions?.width} height={productImageDimensions?.height} loading="lazy" decoding="async" />
+                          : <div className="public-product-grid__placeholder" role="img" aria-label={`${product.name} 제품 이미지 준비 중`}><Monitor aria-hidden="true" /><span>제품 이미지 준비 중</span></div>}
                       <span>{product.category}</span>
                     </figure>
                     <div><h3>{product.name}</h3><p>{product.description}</p><ul>{product.features?.slice(0, 3).map((feature) => <li key={feature}><Check />{feature}</li>)}</ul><footer><strong>{product.price || "상담 문의"}</strong><button type="button" disabled={isEditModeActive} onClick={(event) => { event.stopPropagation(); onNavigate("request_consult"); }}>구성 상담 <ArrowRight /></button></footer></div>

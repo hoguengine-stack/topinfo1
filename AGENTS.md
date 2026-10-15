@@ -69,6 +69,15 @@ For product-image work, also read the README in the affected asset subdirectory.
 - Product packshots default to `contain`; editorial/store photography may use `cover` only after mobile and desktop crop review.
 - At `2560px`, content must remain visually substantial. Do not leave a narrow `1240px` island inside uncontrolled empty space.
 
+## Visual Contract
+
+- Use the `TOPINFO Field Standard` system in `DESIGN.md`: TOPINFO blue, ink, white, and steel are the default public-site palette.
+- Safety orange is reserved for installation, remote support, and A/S actions. Toss blue and U+ magenta stay inside their verified partner contexts.
+- Do not restore lime as the dominant accent or alternate unrelated dark, beige, mint, and blue themes between routes.
+- Prefer equipment shelves, operating rails, service records, comparison tables, and large verified product media over generic SaaS cards.
+- Square or lightly rounded controls are the default. Rounded promotional pills are only valid when they communicate a real status or compact category.
+- All route-specific styling must preserve the shared typography, content width, header, CTA, and footer contracts.
+
 ## Typography Contract
 
 - Load Pretendard Variable explicitly with Korean system-font fallbacks.
@@ -131,4 +140,3 @@ Also review keyboard-only operation, `prefers-reduced-motion`, and browser zoom 
 - Screenshots are stored with route, viewport, and state in their filenames.
 - Remaining external dependencies, unverified business facts, and asset-rights blockers are reported explicitly.
 - Deployment and Git push remain pending until the user approves them.
-
