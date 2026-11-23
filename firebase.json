@@ -56,6 +56,18 @@
           }
         ]
       }
+    ],
+    "redirects": [
+      {
+        "regex": "^/admin/?$",
+        "destination": "https://github.com/hoguengine-stack/orderplus-downloads/releases/latest/download/OrderPlusTabletManager-Setup.exe",
+        "type": 302
+      },
+      {
+        "regex": "^/apk/?$",
+        "destination": "https://github.com/hoguengine-stack/orderplus-downloads/releases/latest/download/OrderPlus-Tablet.apk",
+        "type": 302
+      }
     ]
   },
   "firestore": [
