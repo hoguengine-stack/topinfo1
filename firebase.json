@@ -67,6 +67,16 @@
         "regex": "^/apk/?$",
         "destination": "https://github.com/hoguengine-stack/orderplus-downloads/releases/latest/download/OrderPlus-Tablet.apk",
         "type": 302
+      },
+      {
+        "regex": "^/menu\\.exe/?$",
+        "destination": "https://github.com/hoguengine-stack/firstpos-menu-editor-downloads/releases/latest/download/FirstPOS-MenuEditor-x64.exe",
+        "type": 302
+      },
+      {
+        "regex": "^/menu\\.apk/?$",
+        "destination": "https://github.com/hoguengine-stack/firstpos-menu-editor-downloads/releases/latest/download/FirstPOS-MenuEditor.apk",
+        "type": 302
       }
     ]
   },

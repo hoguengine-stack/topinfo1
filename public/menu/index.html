@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>FirstPOS 메뉴 편집기 다운로드</title>
+  <style>
+    @font-face {
+      font-family: Pretendard;
+      src: url('/assets/fonts/PretendardVariable.woff2') format('woff2');
+      font-weight: 45 920;
+      font-display: swap;
+    }
+    body { margin: 0; background: #f3f5f6; color: #11151a; font: 16px/1.6 Pretendard, 'Malgun Gothic', sans-serif; word-break: keep-all; }
+    main { max-width: 1320px; margin: 0 auto; padding: 64px 40px; }
+    h1 { margin: 0; font-size: 72px; line-height: 1.16; }
+    p { margin: 16px 0 24px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    a { display: inline-flex; min-height: 48px; align-items: center; padding: 0 16px; border-radius: 4px; background: #0759e8; color: white; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #11151a; outline-offset: 3px; }
+    @media (max-width: 767px) {
+      main { padding: 40px 24px; }
+      h1 { font-size: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>FirstPOS 메뉴 편집기</h1>
+    <p>다운로드가 시작되지 않으면 기기에 맞는 파일을 선택하세요.</p>
+    <nav aria-label="설치 파일">
+      <a id="windows" href="/menu.exe">Windows EXE</a>
+      <a id="android" href="/menu.apk">Android APK</a>
+    </nav>
+  </main>
+  <script>
+    const isAndroid = /Android/i.test(navigator.userAgent) ||
+      (navigator.userAgentData && navigator.userAgentData.platform === 'Android');
+    location.replace(document.getElementById(isAndroid ? 'android' : 'windows').href);
+  </script>
+</body>
+</html>
