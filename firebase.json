@@ -65,7 +65,7 @@
       },
       {
         "regex": "^/apk/?$",
-        "destination": "https://github.com/hoguengine-stack/orderplus-downloads/releases/latest/download/OrderPlus-Tablet.apk",
+        "destination": "https://github.com/hoguengine-stack/orderplus-downloads/releases/download/orderplus-v286/OrderPlus-Tablet.apk",
         "type": 302
       },
       {
