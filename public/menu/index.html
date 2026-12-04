@@ -28,7 +28,7 @@
 <body>
   <main>
     <h1>FirstPOS 메뉴 편집기</h1>
-    <p>다운로드가 시작되지 않으면 기기에 맞는 파일을 선택하세요.</p>
+    <p>기기에 맞는 설치 파일을 선택하세요.</p>
     <nav aria-label="설치 파일">
       <a id="windows" href="/menu.exe">Windows EXE</a>
       <a id="android" href="/menu.apk">Android APK</a>
@@ -37,7 +37,7 @@
   <script>
     const isAndroid = /Android/i.test(navigator.userAgent) ||
       (navigator.userAgentData && navigator.userAgentData.platform === 'Android');
-    location.replace(document.getElementById(isAndroid ? 'android' : 'windows').href);
+    if (!isAndroid && /\bWindows\b/i.test(navigator.userAgentData?.platform || navigator.userAgent)) location.replace(document.getElementById('windows').href);
   </script>
 </body>
 </html>
