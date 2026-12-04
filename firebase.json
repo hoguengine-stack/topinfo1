@@ -55,6 +55,15 @@
             "value": "SAMEORIGIN"
           }
         ]
+      },
+      {
+        "source": "/firstpos-menu/update.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
+          }
+        ]
       }
     ],
     "redirects": [
@@ -75,7 +84,7 @@
       },
       {
         "regex": "^/menu\\.apk/?$",
-        "destination": "https://github.com/hoguengine-stack/firstpos-menu-editor-downloads/releases/latest/download/FirstPOS-MenuEditor.apk",
+        "destination": "https://github.com/hoguengine-stack/firstpos-menu-editor-downloads/releases/download/android-v0.1.9/FirstPOS-MenuEditor.apk",
         "type": 302
       }
     ]
