@@ -34,10 +34,5 @@
       <a id="android" href="/menu.apk">Android APK</a>
     </nav>
   </main>
-  <script>
-    const isAndroid = /Android/i.test(navigator.userAgent) ||
-      (navigator.userAgentData && navigator.userAgentData.platform === 'Android');
-    if (!isAndroid && /\bWindows\b/i.test(navigator.userAgentData?.platform || navigator.userAgent)) location.replace(document.getElementById('windows').href);
-  </script>
 </body>
 </html>

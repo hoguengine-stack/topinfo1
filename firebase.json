@@ -64,6 +64,15 @@
             "value": "no-store"
           }
         ]
+      },
+      {
+        "regex": "^/menu(/|/index\\.html)?$",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
+          }
+        ]
       }
     ],
     "redirects": [
