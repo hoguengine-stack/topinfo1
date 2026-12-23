@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "packageName": "io.firstpos.menueditor",
-  "versionCode": 1093,
-  "versionName": "0.1.93",
-  "size": 101341453,
-  "sha256": "d020328379bc77c83b787c163a75f8e7cfa55dafcbfd62003bc95d9083ff4d02",
-  "url": "https://github.com/hoguengine-stack/firstpos-menu-editor-downloads/releases/download/v0.1.93/FirstPOS-MenuEditor.apk"
+  "versionCode": 1094,
+  "versionName": "0.1.94",
+  "size": 101374219,
+  "sha256": "448bb3028a483e3b426bf9037b785f37f82c2ee96381ea964cf5a5e6f2b74d8c",
+  "url": "https://github.com/hoguengine-stack/firstpos-menu-editor-downloads/releases/download/v0.1.94/FirstPOS-MenuEditor.apk"
 }

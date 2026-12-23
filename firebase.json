@@ -93,7 +93,7 @@
       },
       {
         "regex": "^/menu\\.apk/?$",
-        "destination": "https://github.com/hoguengine-stack/firstpos-menu-editor-downloads/releases/download/v0.1.93/FirstPOS-MenuEditor.apk",
+        "destination": "https://github.com/hoguengine-stack/firstpos-menu-editor-downloads/releases/download/v0.1.94/FirstPOS-MenuEditor.apk",
         "type": 302
       }
     ]
